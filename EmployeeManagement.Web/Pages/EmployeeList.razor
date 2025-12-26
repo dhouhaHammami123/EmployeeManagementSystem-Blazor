@@ -1,0 +1,49 @@
+﻿@page "/EmployeeList"
+@using BlazorApp_EmployeeList.Pages
+@using EmployeeManagement.Models   
+@inherits EmployeeListBase
+
+<h3>Liste des Employés</h3>
+
+@if (Employees == null)
+{
+    <p>Chargement...</p>
+}
+else if (!Employees.Any())
+{
+    <p class="text-muted">Aucun employé trouvé.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var employee in Employees)
+        {
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <!-- Photo de l'employé -->
+                        <img src="@(employee.PhotoPath ?? "images/noPhoto.png")"
+                             alt="@($"{employee.FirstName} {employee.LastName}")"
+                             class="rounded-circle mb-3"
+                             style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #ddd;"
+                             onerror="this.src='images/noPhoto.png';" />
+
+                        <h5 class="card-title mb-1">
+                            @employee.FirstName @employee.LastName
+                        </h5>
+
+                        <p class="text-muted small">
+                            ID: @employee.EmployeeId
+                        </p>
+                    </div>
+
+                    <div class="card-footer text-center bg-light">
+                        <a href="@($"EmployeeDetails/{employee.EmployeeId}")" class="btn btn-sm btn-primary m-1">View</a>
+                        <a href="@($"EditEmployee/{employee.EmployeeId}")" class="btn btn-sm btn-warning m-1">Edit</a>
+                        <a href="@($"deleteemployee/{employee.EmployeeId}")" class="btn btn-sm btn-danger m-1">Delete</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

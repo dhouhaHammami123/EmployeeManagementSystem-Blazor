@@ -1,0 +1,79 @@
+﻿@page "/EditEmployee/{id}"
+@inherits EditEmployeeBase
+
+<h3>Éditer Employé</h3>
+
+<!-- IMPORTANT : Model = EditEmployeeModel -->
+<EditForm Model="@EditEmployeeModel" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <!-- FirstName -->
+    <div class="form-group">
+        <label for="FirstName">Prénom</label>
+        <InputText id="FirstName"
+                   class="form-control"
+                   @bind-Value="EditEmployeeModel.FirstName" />
+        <ValidationMessage For="@(() => EditEmployeeModel.FirstName)" />
+    </div>
+
+    <!-- LastName -->
+    <div class="form-group">
+        <label for="LastName">Nom</label>
+        <InputText id="LastName"
+                   class="form-control"
+                   @bind-Value="EditEmployeeModel.LastName" />
+        <ValidationMessage For="@(() => EditEmployeeModel.LastName)" />
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+        <label for="Email">Email</label>
+        <InputText id="Email"
+                   class="form-control"
+                   @bind-Value="EditEmployeeModel.Email" />
+        <ValidationMessage For="@(() => EditEmployeeModel.Email)" />
+    </div>
+
+    <!-- Confirm Email -->
+    <div class="form-group row">
+        <label for="confirmEmail" class="col-sm-2 col-form-label">Confirm Email</label>
+        <div class="col-sm-10">
+            <InputText id="confirmEmail"
+                       class="form-control"
+                       placeholder="Confirm Email"
+                       @bind-Value="EditEmployeeModel.ConfirmEmail" />
+            <ValidationMessage For="@(() => EditEmployeeModel.ConfirmEmail)" />
+        </div>
+    </div>
+
+    <!-- Department -->
+    <div class="form-group">
+        <label for="Department">Département</label>
+        <InputSelect id="Department"
+                     class="form-control"
+                     @bind-Value="EditEmployeeModel.DepartmentId">
+            <option value="">-- Sélectionner un département --</option>
+            @foreach (var dept in Departments)
+            {
+                <option value="@dept.DepartmentId">@dept.DepartmentName</option>
+            }
+        </InputSelect>
+        <ValidationMessage For="@(() => EditEmployeeModel.DepartmentId)" />
+    </div>
+
+    <!-- Boutons -->
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary me-2">
+            Sauvegarder
+        </button>
+
+        <button type="button"
+                class="btn btn-danger"
+                @onclick="DeleteEmployeeAsync">
+            Supprimer
+        </button>
+
+        <a href="/" class="btn btn-secondary ms-2">Annuler</a>
+    </div>
+</EditForm>

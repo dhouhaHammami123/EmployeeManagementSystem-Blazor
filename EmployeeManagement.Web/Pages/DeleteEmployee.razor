@@ -1,0 +1,44 @@
+﻿@page "/deleteemployee/{id:int}"
+@inherits DeleteEmployeeBase
+
+<h3>Supprimer l'employé</h3>
+
+@if (Employee == null)
+{
+    <p><em>Chargement en cours...</em></p>
+}
+else
+{
+    <div class="alert alert-warning">
+        <h4>Êtes-vous sûr de vouloir supprimer cet employé ?</h4>
+        <p>Cette action est irréversible.</p>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Prénom</dt>
+                <dd class="col-sm-9">@Employee.FirstName</dd>
+
+                <dt class="col-sm-3">Nom</dt>
+                <dd class="col-sm-9">@Employee.LastName</dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Employee.Email</dd>
+
+                <dt class="col-sm-3">Date de naissance</dt>
+                <dd class="col-sm-9">@Employee.DateOfBirth.ToShortDateString()</dd>
+
+                <dt class="col-sm-3">Département</dt>
+                <dd class="col-sm-9">@(Departments?.FirstOrDefault(d => d.DepartmentId == Employee.DepartmentId)?.DepartmentName ?? "Non défini")</dd>
+            </dl>
+        </div>
+    </div>
+
+
+
+    <div class="mt-4">
+        <button class="btn btn-danger" @onclick="DeleteClick">Oui, supprimer</button>
+        <a href="/" class="btn btn-secondary ms-2">Annuler</a>
+    </div>
+}
